@@ -43,3 +43,4 @@ class Membership(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["user", "community"], name="unique_community_member")]
+
