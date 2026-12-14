@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.contrib import messages
 from django.contrib.auth import login
 from django.shortcuts import redirect, render
@@ -16,3 +17,8 @@ class RegisterView(CreateView):
         login(self.request, self.object)
         messages.success(self.request, "Акаунт успішно створено.")
         return response
+=======
+from django.shortcuts import render
+
+# Create your views here.
+>>>>>>> origin/main

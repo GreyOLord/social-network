@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404, redirect, render
@@ -82,3 +83,8 @@ def toggle_follow(request, user_id):
         if not created:
             relation.delete()
     return safe_redirect_back(request, "feed")
+=======
+from django.shortcuts import render
+
+# Create your views here.
+>>>>>>> origin/main

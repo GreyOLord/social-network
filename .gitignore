@@ -655,6 +655,7 @@ MigrationBackup/
 .idea/
 .history/
 
+<<<<<<< HEAD
 
 # Local/editor history and generated files
 .history/
@@ -662,3 +663,5 @@ MigrationBackup/
 .vscode/
 *.sqlite3
 .env.*
+=======
+>>>>>>> origin/main
