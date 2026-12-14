@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 from django.contrib.auth.decorators import login_required
 from notifications.models import Notification
 from SocialNetwork.utils import safe_redirect_back
@@ -84,8 +83,4 @@ def post_delete(request, pk):
     post = get_object_or_404(Post, pk=pk, author=request.user)
     post.delete()
     return redirect("feed")
-=======
-from django.shortcuts import render
 
-# Create your views here.
->>>>>>> origin/main

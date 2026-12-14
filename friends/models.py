@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
@@ -46,8 +45,4 @@ class Follow(models.Model):
             models.CheckConstraint(condition=~Q(follower=models.F("following")), name="follow_not_self"),
             models.UniqueConstraint(fields=["follower", "following"], name="unique_follow_relation"),
         ]
-=======
-from django.db import models
 
-# Create your models here.
->>>>>>> origin/main

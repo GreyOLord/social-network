@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -25,8 +24,4 @@ def mark_read(request, pk):
 def mark_all_read(request):
     request.user.notifications.filter(is_read=False).update(is_read=True)
     return redirect("notifications:list")
-=======
-from django.shortcuts import render
 
-# Create your views here.
->>>>>>> origin/main

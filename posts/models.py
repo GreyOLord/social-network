@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 from django.conf import settings
 from django.db import models
 
@@ -44,8 +44,4 @@ class Like(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["user", "post"], name="unique_user_post_like")]
-=======
-from django.db import models
 
-# Create your models here.
->>>>>>> origin/main
