@@ -655,3 +655,13 @@ MigrationBackup/
 .idea/
 .history/
 
+<<<<<<< HEAD
+
+# Local/editor history and generated files
+.history/
+.idea/
+.vscode/
+*.sqlite3
+.env.*
+=======
+>>>>>>> origin/main
