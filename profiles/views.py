@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
@@ -44,8 +44,4 @@ def profile_edit(request):
         form.save()
         return redirect("profiles:detail", username=request.user.username)
     return render(request, "profiles/edit.html", {"form": form})
-=======
-from django.shortcuts import render
 
-# Create your views here.
->>>>>>> origin/main

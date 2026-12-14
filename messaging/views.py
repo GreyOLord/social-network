@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.db import transaction
@@ -82,8 +82,3 @@ def send_message(request, pk):
             for member in recipients
         ])
     return redirect("messaging:detail", pk=pk)
-=======
-from django.shortcuts import render
-
-# Create your views here.
->>>>>>> origin/main

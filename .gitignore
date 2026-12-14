@@ -665,3 +665,13 @@ MigrationBackup/
 .env.*
 =======
 >>>>>>> origin/main
+
+accounts/migrations/0001_initial.py
+        communities/migrations/0001_initial.py
+        events/migrations/0001_initial.py
+        friends/migrations/0001_initial.py
+        messaging/migrations/0001_initial.py
+        notifications/migrations/0001_initial.py
+        posts/migrations/0001_initial.py
+        profiles/migrations/0001_initial.py
+        reviews/migrations/0001_initial.py

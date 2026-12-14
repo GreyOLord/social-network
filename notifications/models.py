@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 from django.conf import settings
 from django.db import models
 
@@ -22,8 +22,4 @@ class Notification(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
-=======
-from django.db import models
 
-# Create your models here.
->>>>>>> origin/main

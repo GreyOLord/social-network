@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 from django.conf import settings
 from django.db import models
 
@@ -44,8 +44,3 @@ class MessageRead(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["message", "user"], name="unique_message_read_receipt")]
-=======
-from django.db import models
-
-# Create your models here.
->>>>>>> origin/main
