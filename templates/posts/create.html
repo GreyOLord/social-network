@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}{% if editing %}Редагування{% else %}Новий допис{% endif %} · Orbit{% endblock %}{% block content %}
+<div class="page-intro"><div class="eyebrow">ТВОЯ ДУМКА МАЄ ЗНАЧЕННЯ</div><h1>{% if editing %}Редагувати допис{% else %}Створи новий допис{% endif %}</h1><p class="page-subtitle">Поділися новиною, думкою або моментом зі свого дня.</p></div>
+<div class="form-card"><form method="post">{% csrf_token %}{{ form.as_p }}<div class="form-actions"><a class="btn btn-ghost" href="{% url 'feed' %}">Скасувати</a><button type="submit"><svg class="icon"><use href="#i-send"/></svg> {% if editing %}Зберегти зміни{% else %}Опублікувати{% endif %}</button></div></form></div>
+{% endblock %}

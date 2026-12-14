@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Пошук · Orbit{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <div class="eyebrow">ДОСЛІДЖУЙ ORBIT</div>
+    <h1>Пошук</h1>
+    <p class="page-subtitle">
+        Знаходь людей, публікації та спільноти.
+    </p>
+</div>
+
+<form method="get" action="{% url 'search' %}" class="search-form">
+
+    <input
+        type="search"
+        name="q"
+        value="{{ query }}"
+        placeholder="Що шукаємо?"
+        required
+    >
+
+    <button type="submit" class="btn">
+        Знайти
+    </button>
+
+</form>
+
+
+{% if query %}
+
+<div class="search-tabs">
+
+    <a href="?q={{ query|urlencode }}&type=all">
+        Усе
+    </a>
+
+    <a href="?q={{ query|urlencode }}&type=posts">
+        Публікації
+    </a>
+
+    <a href="?q={{ query|urlencode }}&type=people">
+        Люди
+    </a>
+
+    <a href="?q={{ query|urlencode }}&type=communities">
+        Спільноти
+    </a>
+
+</div>
+
+
+{% if category == "all" or category == "posts" %}
+
+<section class="search-section">
+
+    <h2>Публікації</h2>
+
+    {% for post in posts %}
+
+        <article class="card">
+            <h3>
+                <a href="{% url 'profiles:detail' post.author.username %}">
+                    {{ post.author.username }}
+                </a>
+            </h3>
+
+            <p>{{ post.content|truncatechars:250 }}</p>
+
+            <a href="{% url 'posts:detail' post.pk %}">
+                Переглянути допис →
+            </a>
+        </article>
+
+    {% empty %}
+
+        <p>Публікацій не знайдено.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endif %}
+
+
+{% if category == "all" or category == "people" %}
+
+<section class="search-section">
+
+    <h2>Люди</h2>
+
+    {% for person in users %}
+
+        <article class="card">
+
+            <h3>
+                <a href="{% url 'profiles:detail' person.username %}">
+                    {{ person.username }}
+                </a>
+            </h3>
+
+            <p>
+                {{ person.first_name }} {{ person.last_name }}
+            </p>
+
+            <form method="post"
+                  action="{% url 'friends:send_request' person.pk %}">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn">
+                    Додати в друзі
+                </button>
+
+            </form>
+
+        </article>
+
+    {% empty %}
+
+        <p>Користувачів не знайдено.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endif %}
+
+
+{% if category == "all" or category == "communities" %}
+
+<section class="search-section">
+
+    <h2>Спільноти</h2>
+
+    {% for community in communities %}
+
+        <article class="card">
+
+            <h3>
+                <a href="{% url 'communities:detail' community.slug %}">
+                    {{ community.name }}
+                </a>
+            </h3>
+
+            <p>{{ community.description|truncatechars:200 }}</p>
+
+            <a href="{% url 'communities:detail' community.slug %}">
+                Переглянути →
+            </a>
+
+        </article>
+
+    {% empty %}
+
+        <p>Спільнот не знайдено.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endif %}
+
+{% endif %}
+
+{% endblock %}
