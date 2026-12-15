@@ -1,3 +1,4 @@
+
 from django.conf import settings
 from django.db import models
 from django.utils.text import slugify
@@ -43,3 +44,4 @@ class Membership(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["user", "community"], name="unique_community_member")]
+

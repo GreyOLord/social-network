@@ -1,4 +1,3 @@
-
 """
 Django settings for SocialNetwork project.
 """
@@ -9,13 +8,15 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Security
+# Quick-start development settings
+# SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get(
     'DJANGO_SECRET_KEY',
     'dev-only-change-this-secret-key-before-deployment'
 )
 
-DEBUG = True
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = os.environ.get("DJANGO_DEBUG", "false").lower() == "true"
 
 ALLOWED_HOSTS = os.environ.get(
     'DJANGO_ALLOWED_HOSTS',
@@ -32,7 +33,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
+    # Project applications
     'accounts',
     'profiles',
     'posts',
@@ -114,7 +115,7 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files
+# Static files (CSS, JavaScript, Images)
 
 STATIC_URL = '/static/'
 
@@ -123,24 +124,16 @@ STATICFILES_DIRS = [
 ]
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
 
 # Email
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-
-
-# Authentication
-
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'accounts.User'
-
 LOGIN_URL = 'accounts:login'
-
 LOGIN_REDIRECT_URL = 'feed'
-
 LOGOUT_REDIRECT_URL = 'feed'
 
 
-# Default primary key field type
-
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
