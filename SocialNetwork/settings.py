@@ -34,7 +34,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     # Project applications
-
     'accounts',
     'profiles',
     'posts',
@@ -52,9 +51,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-
     'SocialNetwork.middleware.AuthenticationRequiredMiddleware',
-
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -120,46 +117,23 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 
-
-# Static files
-
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [BASE_DIR / 'static']
+
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
+
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
-
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
 
 # Email
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-
-
-# Authentication
-
-
-
-# Default primary key field type
-
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-
-# Custom user model
-
 AUTH_USER_MODEL = 'accounts.User'
-
-
-
-# Authentication redirects
-
 LOGIN_URL = 'accounts:login'
-
 LOGIN_REDIRECT_URL = 'feed'
-
 LOGOUT_REDIRECT_URL = 'feed'
-
-
-# Default primary key field type
 
 

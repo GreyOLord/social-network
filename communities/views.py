@@ -1,3 +1,4 @@
+
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -59,3 +60,4 @@ def toggle_membership(request, slug):
                 message=f"{request.user.username} приєднався(лася) до спільноти «{community.name}».",
             )
     return redirect("communities:detail", slug=slug)
+
