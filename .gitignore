@@ -660,5 +660,5 @@ MigrationBackup/
 # Local/editor history and generated files
 .vscode/
 *.sqlite3
-.env.*
+
 
